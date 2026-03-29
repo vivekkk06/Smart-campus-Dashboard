@@ -6,6 +6,7 @@
     <title>Smart Campus Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="notes-additions.css">
 </head>
 <body>
     <div class="dashboard-container">
@@ -21,24 +22,28 @@
         </header>
 
         <main class="dashboard-grid">
-            
+
+            <!--  Timetable (Dynamic) -->
             <section class="card timetable-card">
                 <h2>Today's Timetable</h2>
-                <ul class="timetable-list">
-                    <li><span class="time">09:00 AM</span> <span class="subject">Data Structures</span></li>
-                    <li><span class="time">10:30 AM</span> <span class="subject">Web Development</span></li>
-                    <li><span class="time">12:00 PM</span> <span class="subject">Lunch Break</span></li>
-                    <li><span class="time">01:00 PM</span> <span class="subject">Linear Algebra</span></li>
-                    <li><span class="time">03:00 PM</span> <span class="subject">Project Meeting</span></li>
-                </ul>
+
+                <form class="tt-form" id="timetableForm">
+                    <input type="time" id="ttTimeInput" required />
+                    <input type="text"  id="ttSubjectInput" placeholder="Subject / Class" maxlength="40" required />
+                    <button type="submit" class="btn-primary">Add</button>
+                </form>
+
+                <p class="tt-empty hidden" id="ttEmptyMsg">No classes added yet.</p>
+                <ul class="timetable-list" id="timetableList"></ul>
             </section>
 
+            <!-- ── Assignments ── -->
             <section class="card assignments-card">
                 <div class="card-header">
                     <h2>Assignments</h2>
                     <span class="badge" id="assignmentCount">0 Pending</span>
                 </div>
-                
+
                 <form id="assignmentForm" class="input-group">
                     <input type="text" id="taskInput" placeholder="Assignment title..." required>
                     <input type="date" id="dateInput" required>
@@ -50,20 +55,19 @@
                     <button class="filter-btn" data-filter="upcoming">Upcoming</button>
                 </div>
 
-                <ul id="assignmentList" class="dynamic-list">
-                    </ul>
-                
+                <ul id="assignmentList" class="dynamic-list"></ul>
+
                 <button id="showMoreBtn" class="btn-text hidden">Show More ⏷</button>
             </section>
 
+            <!-- ── Quick Notes ── -->
             <section class="card notes-card">
                 <h2>Quick Notes</h2>
                 <form id="noteForm" class="input-group">
-                    <textarea id="noteInput" placeholder="Jot down a quick thought..." rows="2" required></textarea>
+                    <textarea id="noteInput" placeholder="Note down a quick thought..." rows="2" required></textarea>
                     <button type="submit" class="btn-primary">Save Note</button>
                 </form>
-                <div id="notesContainer" class="notes-grid">
-                    </div>
+                <div id="notesContainer" class="notes-grid"></div>
             </section>
 
         </main>

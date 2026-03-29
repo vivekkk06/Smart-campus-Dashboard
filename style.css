@@ -1,6 +1,6 @@
 /* Base Variables & Reset */
 :root {
-    --card-bg: rgba(255, 255, 255, 0.85); 
+    --card-bg: rgba(255, 255, 255, 0.75);
     --text-main: #2b3674;
     --text-muted: #4a5578;
     --primary: #4318FF;
@@ -8,15 +8,15 @@
     --danger: #ee5d50;
     --border-radius: 20px;
     --transition: all 0.3s ease;
-    --shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow: 0px 8px 24px rgba(67, 24, 255, 0.08);
 }
 
 /* Dark Mode Variables */
 body.dark-theme {
-    --card-bg: rgba(17, 28, 68, 0.85); 
+    --card-bg: rgba(17, 28, 68, 0.80);
     --text-main: #ffffff;
     --text-muted: #a3aed1;
-    --shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow: 0px 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 * {
@@ -26,18 +26,29 @@ body.dark-theme {
     font-family: 'Poppins', sans-serif;
 }
 
+/* ── Background ── */
 body {
-    background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed; 
+    background:
+        radial-gradient(ellipse at 10% 20%, rgba(167, 139, 250, 0.22) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(99, 207, 217, 0.20) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 10%, rgba(67, 24, 255, 0.07) 0%, transparent 40%),
+        #eef2ff;
+    background-attachment: fixed;
     color: var(--text-main);
     transition: var(--transition);
     min-height: 100vh;
-    padding: 20px;
+    padding: 30px 20px;
 }
 
-/* Container & Header */
+body.dark-theme {
+    background:
+        radial-gradient(ellipse at 10% 20%, rgba(99, 60, 180, 0.30) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(20, 100, 120, 0.25) 0%, transparent 50%),
+        #080f2e;
+    background-attachment: fixed;
+}
+
+/* Container & Header  */
 .dashboard-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -47,7 +58,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 32px;
     flex-wrap: wrap;
     gap: 15px;
 }
@@ -55,141 +66,175 @@ body {
 .top-bar h1 {
     font-size: 28px;
     font-weight: 700;
-    text-shadow: 0px 2px 10px rgba(255, 255, 255, 0.8);
-}
-
-body.dark-theme .top-bar h1 {
-    text-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
+    letter-spacing: -0.3px;
 }
 
 .subtitle {
-    color: var(--text-main);
-    font-size: 15px;
-    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 2px;
 }
 
 .header-right {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
 }
 
 .clock {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 600;
     background: var(--card-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 10px 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 10px 22px;
     border-radius: 30px;
     box-shadow: var(--shadow);
+    color: var(--text-main);
 }
 
 .btn-icon {
     background: var(--card-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    font-size: 1.5rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 1.4rem;
     cursor: pointer;
     padding: 10px;
     border-radius: 50%;
     box-shadow: var(--shadow);
     transition: var(--transition);
+    color: var(--text-main);
+    line-height: 1;
 }
 
+/* Only icon button gets a subtle scale, not cards */
 .btn-icon:hover {
-    transform: scale(1.1);
+    transform: scale(1.08);
+    background: rgba(255, 255, 255, 0.95);
 }
 
-/* Grid Layout */
+/* ── Grid Layout ── */
 .dashboard-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 22px;
 }
 
-/* Cards */
+@media (min-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 280px 1fr 280px;
+        align-items: start;
+    }
+}
+
+/* ── Cards ── */
 .card {
     background: var(--card-bg);
-    backdrop-filter: blur(15px); 
-    -webkit-backdrop-filter: blur(15px); 
-    border: 1px solid rgba(255, 255, 255, 0.3); 
-    padding: 25px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.40);
+    padding: 24px;
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
-    transition: var(--transition);
+    /* NO hover transform — static, stable cards */
+    transition: box-shadow 0.3s ease;
 }
 
 body.dark-theme .card {
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.card:hover {
-    transform: translateY(-5px);
-}
+/* Removed .card:hover translateY — cards stay fixed */
 
 .card h2 {
-    font-size: 18px;
-    margin-bottom: 20px;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: var(--text-main);
 }
 
 .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .badge {
     background: var(--primary);
     color: white;
-    padding: 4px 12px;
+    padding: 4px 13px;
     border-radius: 20px;
     font-size: 12px;
+    font-weight: 600;
 }
 
 /* Forms & Inputs */
 .input-group {
     display: flex;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     flex-wrap: wrap;
 }
 
 input, textarea {
     flex: 1;
-    padding: 12px 15px;
-    border: 1px solid rgba(0,0,0,0.1);
+    padding: 11px 14px;
+    border: 1px solid rgba(67, 24, 255, 0.15);
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.5); 
+    background: rgba(255, 255, 255, 0.55);
     color: var(--text-main);
     outline: none;
-    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-body.dark-theme input, body.dark-theme textarea {
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255,255,255,0.1);
+input:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.10);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+body.dark-theme input,
+body.dark-theme textarea {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+body.dark-theme input:focus,
+body.dark-theme textarea:focus {
+    border-color: rgba(167, 139, 250, 0.7);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
 }
 
 .btn-primary {
     background: var(--primary);
     color: white;
     border: none;
-    padding: 12px 20px;
+    padding: 11px 20px;
     border-radius: 10px;
     cursor: pointer;
     font-weight: 600;
-    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .btn-primary:hover {
     background: var(--primary-hover);
+    transform: scale(1.03);
 }
 
-/* Lists & Items */
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* ── Timetable List ── */
 .timetable-list {
     list-style: none;
 }
@@ -197,18 +242,35 @@ body.dark-theme input, body.dark-theme textarea {
 .timetable-list li {
     display: flex;
     justify-content: space-between;
-    padding: 15px 0;
-    border-bottom: 1px solid rgba(0,0,0,0.1);
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(67, 24, 255, 0.08);
+    /* No hover movement */
 }
 
 body.dark-theme .timetable-list li {
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .timetable-list li:last-child {
     border-bottom: none;
+    padding-bottom: 0;
 }
 
+.timetable-list .time {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    min-width: 80px;
+}
+
+.timetable-list .subject {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+/* ── Assignment Dynamic List ── */
 .dynamic-list {
     list-style: none;
 }
@@ -217,20 +279,31 @@ body.dark-theme .timetable-list li {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px;
-    background: rgba(255, 255, 255, 0.4);
-    border-radius: 10px;
-    margin-bottom: 10px;
-    transition: var(--transition);
+    padding: 13px 14px;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 12px;
+    margin-bottom: 9px;
+    transition: background 0.2s ease;
+}
+
+.dynamic-list li:last-child {
+    margin-bottom: 0;
 }
 
 body.dark-theme .dynamic-list li {
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.05);
 }
 
 .task-info {
     display: flex;
     flex-direction: column;
+    gap: 2px;
+}
+
+.task-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
 }
 
 .task-date {
@@ -244,81 +317,29 @@ body.dark-theme .dynamic-list li {
     color: var(--danger);
     cursor: pointer;
     font-weight: bold;
-    opacity: 0.5;
-    transition: var(--transition);
+    opacity: 0.4;
+    transition: opacity 0.2s ease;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
 }
 
 .dynamic-list li:hover .delete-btn {
     opacity: 1;
 }
 
-/* Notes Grid */
-.notes-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-.note-item {
-    background: rgba(255, 255, 255, 0.4);
-    padding: 15px;
-    border-radius: 10px;
-    position: relative;
-}
-
-body.dark-theme .note-item {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-.note-text {
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-/* Filters */
-.filter-group {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.filter-btn {
-    background: transparent;
-    border: 1px solid var(--primary);
-    color: var(--primary);
-    padding: 5px 15px;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: var(--transition);
-    font-weight: 500;
-}
-
-.filter-btn.active, .filter-btn:hover {
-    background: var(--primary);
-    color: white;
-}
-
-/* Responsive Desktop Layout */
-@media (min-width: 900px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr 2fr 1fr;
-        align-items: start;
-    }
-}
-
-/* --- TASK ACTIONS & SHOW MORE (NEW) --- */
-
+/* ── Task Actions ── */
 .task-actions {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
 .checkbox-custom {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     cursor: pointer;
-    accent-color: var(--primary); 
+    accent-color: var(--primary);
 }
 
 .dynamic-list li.completed {
@@ -331,14 +352,70 @@ body.dark-theme .note-item {
 }
 
 .dynamic-list li.overdue {
-    border-left: 4px solid var(--danger);
-    background: rgba(238, 93, 80, 0.1) !important; 
+    border-left: 3px solid var(--danger);
+    background: rgba(238, 93, 80, 0.08) !important; /*here !important is used when overdue and it gives light red highlight*/
 }
 
 body.dark-theme .dynamic-list li.overdue {
-    background: rgba(238, 93, 80, 0.2) !important;
+    background: rgba(238, 93, 80, 0.15) !important;
 }
 
+/*  Notes */
+.notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.note-item {
+    background: rgba(255, 255, 255, 0.45);
+    padding: 14px;
+    border-radius: 12px;
+    position: relative;
+    border: 1px solid rgba(67, 24, 255, 0.07);
+}
+
+body.dark-theme .note-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.note-text {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+/* Filters*/
+.filter-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid rgba(67, 24, 255, 0.35);
+    color: var(--primary);
+    padding: 5px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+    font-weight: 500;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/*  Show More / Text Button */
 .btn-text {
     background: transparent;
     border: none;
@@ -347,10 +424,11 @@ body.dark-theme .dynamic-list li.overdue {
     cursor: pointer;
     width: 100%;
     text-align: center;
-    padding: 15px 0 5px 0;
-    margin-top: 10px;
-    transition: var(--transition);
-    font-size: 14px;
+    padding: 14px 0 4px 0;
+    margin-top: 8px;
+    transition: color 0.2s ease;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
 }
 
 body.dark-theme .btn-text {
@@ -366,6 +444,702 @@ body.dark-theme .btn-text:hover {
     color: #ffffff;
 }
 
+/* ── Utility ── */
 .hidden {
     display: none !important;
+}
+/* ── Notes Card & Items  ── */
+
+.notes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Thin custom scrollbar */
+.notes-grid::-webkit-scrollbar { width: 4px; }
+.notes-grid::-webkit-scrollbar-track { background: transparent; }
+.notes-grid::-webkit-scrollbar-thumb { background: rgba(67, 24, 255, 0.2); border-radius: 10px; }
+
+.note-item {
+    background: rgba(255, 255, 255, 0.50);
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(67, 24, 255, 0.08);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    position: relative;
+}
+
+.note-item:hover {
+    background: rgba(255, 255, 255, 0.80);
+    border-color: rgba(67, 24, 255, 0.22);
+}
+
+body.dark-theme .note-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.dark-theme .note-item:hover {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.note-text {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-main);
+    /* Clamp to 2 lines in the card */
+    /*here we use this for the lines so they not overlap outside the block*/
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 8px 0;
+    word-break: break-word;
+}
+
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.note-expand-btn {
+    background: none;
+    border: none;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+}
+
+.note-expand-btn:hover { opacity: 1; }
+
+.note-delete-btn {
+    font-size: 12px;
+    opacity: 0.35;
+    transition: opacity 0.2s;
+    padding: 2px 4px;
+}
+
+.note-item:hover .note-delete-btn { opacity: 1; }
+
+.notes-empty {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* ── Note Full-Screen Modal ── */
+
+.note-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.note-modal.hidden {
+    display: none !important;
+}
+
+.note-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 20, 60, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.note-modal-box {
+    position: relative;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 20px;
+    padding: 36px 36px 32px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(67, 24, 255, 0.18);
+    border: 1px solid rgba(67, 24, 255, 0.10);
+    z-index: 1;
+    animation: modalPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.dark-theme .note-modal-box {
+    background: rgba(17, 28, 68, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.92) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.note-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(67, 24, 255, 0.08);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 15px;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.15s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.note-modal-close:hover {
+    background: rgba(67, 24, 255, 0.18);
+    transform: scale(1.1);
+}
+
+.note-modal-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    padding-right: 10px;
+}
+
+/* Scrollbar inside modal */
+.note-modal-box::-webkit-scrollbar { width: 4px; }
+.note-modal-box::-webkit-scrollbar-track { background: transparent; }
+.note-modal-box::-webkit-scrollbar-thumb { background: rgba(67, 24, 255, 0.2); border-radius: 10px; }
+
+/* ── Notes Card & Items (replace old notes CSS) ── */
+
+.notes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Thin custom scrollbar */
+.notes-grid::-webkit-scrollbar { width: 4px; }
+.notes-grid::-webkit-scrollbar-track { background: transparent; }
+.notes-grid::-webkit-scrollbar-thumb { background: rgba(67, 24, 255, 0.2); border-radius: 10px; }
+
+.note-item {
+    background: rgba(255, 255, 255, 0.50);
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(67, 24, 255, 0.08);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    position: relative;
+}
+
+.note-item:hover {
+    background: rgba(255, 255, 255, 0.80);
+    border-color: rgba(67, 24, 255, 0.22);
+}
+
+body.dark-theme .note-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.dark-theme .note-item:hover {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.note-text {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-main);
+    /* Clamp to 2 lines in the card */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 8px 0;
+    word-break: break-word;
+}
+
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.note-expand-btn {
+    background: none;
+    border: none;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+}
+
+.note-expand-btn:hover { opacity: 1; }
+
+.note-delete-btn {
+    font-size: 12px;
+    opacity: 0.35;
+    transition: opacity 0.2s;
+    padding: 2px 4px;
+}
+
+.note-item:hover .note-delete-btn { opacity: 1; }
+
+.notes-empty {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* ── Note Full-Screen Modal ── */
+
+.note-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.note-modal.hidden {
+    display: none !important;
+}
+
+.note-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 20, 60, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.note-modal-box {
+    position: relative;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 20px;
+    padding: 36px 36px 32px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(67, 24, 255, 0.18);
+    border: 1px solid rgba(67, 24, 255, 0.10);
+    z-index: 1;
+    animation: modalPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.dark-theme .note-modal-box {
+    background: rgba(17, 28, 68, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.92) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.note-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(67, 24, 255, 0.08);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 15px;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.15s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.note-modal-close:hover {
+    background: rgba(67, 24, 255, 0.18);
+    transform: scale(1.1);
+}
+
+.note-modal-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    padding-right: 10px;
+}
+
+/* Scrollbar inside modal */
+.note-modal-box::-webkit-scrollbar { width: 4px; }
+.note-modal-box::-webkit-scrollbar-track { background: transparent; }
+.note-modal-box::-webkit-scrollbar-thumb { background: rgba(67, 24, 255, 0.2); border-radius: 10px; }
+
+/* ── Assignment truncation ── */
+
+/* Row is clickable when title is truncated */
+.dynamic-list li {
+    cursor: default;
+}
+
+/* task-title never wraps — single line with ellipsis */
+.task-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+    display: block;
+}
+
+.task-expand-btn {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid rgba(67, 24, 255, 0.30);
+    background: rgba(67, 24, 255, 0.06);
+    color: var(--primary);
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.task-expand-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+/* ── Notes Card & Items (replace old notes CSS) ── */
+
+.notes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Thin custom scrollbar */
+.notes-grid::-webkit-scrollbar { width: 4px; }
+.notes-grid::-webkit-scrollbar-track { background: transparent; }
+.notes-grid::-webkit-scrollbar-thumb { background: rgba(67, 24, 255, 0.2); border-radius: 10px; }
+
+.note-item {
+    background: rgba(255, 255, 255, 0.50);
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(67, 24, 255, 0.08);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    position: relative;
+}
+
+.note-item:hover {
+    background: rgba(255, 255, 255, 0.80);
+    border-color: rgba(67, 24, 255, 0.22);
+}
+
+body.dark-theme .note-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.dark-theme .note-item:hover {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.note-text {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-main);
+    /* Clamp to 2 lines in the card */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 8px 0;
+    word-break: break-word;
+}
+
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.note-expand-btn {
+    background: none;
+    border: none;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+}
+
+.note-expand-btn:hover { opacity: 1; }
+
+.note-delete-btn {
+    font-size: 12px;
+    opacity: 0.35;
+    transition: opacity 0.2s;
+    padding: 2px 4px;
+}
+
+.note-item:hover .note-delete-btn { opacity: 1; }
+
+.notes-empty {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* ── Note Full-Screen Modal ── */
+
+.note-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.note-modal.hidden {
+    display: none !important;
+}
+
+.note-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 20, 60, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.note-modal-box {
+    position: relative;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 20px;
+    padding: 36px 36px 32px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(67, 24, 255, 0.18);
+    border: 1px solid rgba(67, 24, 255, 0.10);
+    z-index: 1;
+    animation: modalPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.dark-theme .note-modal-box {
+    background: rgba(17, 28, 68, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.92) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.note-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(67, 24, 255, 0.08);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 15px;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.15s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.note-modal-close:hover {
+    background: rgba(67, 24, 255, 0.18);
+    transform: scale(1.1);
+}
+
+.note-modal-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    padding-right: 10px;
+}
+
+/* Scrollbar inside modal */
+.note-modal-box::-webkit-scrollbar { width: 4px; }
+.note-modal-box::-webkit-scrollbar-track { background: transparent; }
+.note-modal-box::-webkit-scrollbar-thumb { background: rgba(67, 24, 255, 0.2); border-radius: 10px; }
+
+/* ── Assignment truncation ── */
+
+/* Row is clickable when title is truncated */
+.dynamic-list li {
+    cursor: default;
+}
+
+/* task-title never wraps — single line with ellipsis */
+.task-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+    display: block;
+}
+
+.task-expand-btn {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid rgba(67, 24, 255, 0.30);
+    background: rgba(67, 24, 255, 0.06);
+    color: var(--primary);
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.task-expand-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* ── Dynamic Timetable ── */
+
+.tt-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.tt-form input[type="time"],
+.tt-form input[type="text"] {
+    flex: 1;
+    min-width: 90px;
+    padding: 9px 12px;
+    font-size: 13px;
+}
+
+.tt-form .btn-primary {
+    padding: 9px 16px;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.timetable-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(67, 24, 255, 0.08);
+}
+
+body.dark-theme .timetable-list li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.timetable-list li:last-child { border-bottom: none; }
+
+.tt-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tt-time {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.3px;
+}
+
+.tt-subject {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.timetable-list li.tt-active {
+    background: rgba(67, 24, 255, 0.06);
+    border-radius: 10px;
+    padding: 11px 10px;
+    border-bottom: none;
+    margin-bottom: 4px;
+    border-left: 3px solid var(--primary);
+}
+
+body.dark-theme .timetable-list li.tt-active {
+    background: rgba(67, 24, 255, 0.15);
+}
+
+.tt-delete {
+    opacity: 0;
+    font-size: 12px;
+    transition: opacity 0.2s ease;
+    flex-shrink: 0;
+}
+
+.timetable-list li:hover .tt-delete {
+    opacity: 1;
+}
+
+.tt-empty {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 16px 0 8px;
 }
